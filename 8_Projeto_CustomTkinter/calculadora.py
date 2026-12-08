@@ -1,110 +1,89 @@
+# Instalar a seguinte biblioteca
+#pip install customtkinter
+#pip install pillow
 
+# Importando a biblioteca customtkinter definindo um ALIAS
 import customtkinter as ctk
+from PIL import Image 
 
+def calcula():
+    valor1 = num1.get()
+    valor2 = num2.get()
+    oper = segemented_button_var.get()
+    expressao = f"{valor1} {oper} {valor2}"
 
-def abrirCalculadora():
+    if oper in("X", "/", "+", "-", "RAIZ"):
 
-    # Função para calcular
-    def calcular(operacao):
+        if oper in("+", "-", "/"):
+            resultado = eval(expressao)
+        elif oper == "X":
+            oper = "*"
+            expressao = f"{valor1} {oper} {valor2}"
+            resultado = eval(expressao)
+        elif oper == "RAIZ":
+            resultado = float(valor1) ** (1 / float(valor2))
 
-        try:
-            numero1 = float(entrada1.get().replace(",", "."))
-            numero2 = float(entrada2.get().replace(",", "."))
+        status.configure(text=round(resultado, 6), text_color="white", font=("Roboto", 60, "bold"))
+    else:
+        status.configure(text="Valores inválidos!", text_color="red", font=("Roboto", 20, "bold"))
 
-            if operacao == "+":
-                resultado = numero1 + numero2
+    status_tit.configure(text="Resultado", text_color="white", font=("Roboto", 15, "bold"))
 
-            elif operacao == "-":
-                resultado = numero1 - numero2
+# Definindo o temo da aparencia da janela (light, dark ou system)
+ctk.set_appearance_mode("dark")
 
-            elif operacao == "*":
-                resultado = numero1 * numero2
+# Definindo a cor padrão dos elementos
+ctk.set_default_color_theme("blue")
 
-            elif operacao == "/":
+# Criando a Janela (interface gráfica principal)
+janela = ctk.CTk()
 
-                if numero2 == 0:
-                    resultadoLabel.configure(
-                        text="Não é possível dividir por zero!"
-                    )
-                    return
+# Definindo as dimensões da janela em pixels
+janela.geometry("400x650") # 400=Largura e 550=Altura
 
-                resultado = numero1 / numero2
+# Bloqueia o maximizar da janela
+janela.resizable(False, False)
 
-            resultadoLabel.configure(
-                text=f"Resultado: {resultado:.2f}"
-            )
+# Definindo um titulo para a janela
+janela.title("Calculadora")
 
-        except ValueError:
-            resultadoLabel.configure(
-                text="Digite números válidos!"
-            )
+# Aqui fica os lementos da janela
 
-    # Janela
-    janela = ctk.CTkToplevel()
-    janela.geometry("400x470")
-    janela.title("Calculadora")
-    janela.resizable(False, False)
+# Inserindo meu prmeiro titulo
+titulo = ctk.CTkLabel(janela, text="Calculadora", font=("Roboto", 40, "bold"))
+titulo.pack(pady=10)
 
-    # Título
-    titulo = ctk.CTkLabel(
-        janela,
-        text="CALCULADORA",
-        font=("Roboto", 23, "bold"),
-        text_color="#00CFE8"
-    )
-    titulo.pack(pady=25)
+# Carregando a Imagem
+imagem = ctk.CTkImage(dark_image=Image.open("icon_calc.png"), size=(180, 180))
 
-    # Primeiro número
-    entrada1 = ctk.CTkEntry(
-        janela,
-        placeholder_text="Digite o primeiro número",
-        width=250,
-        height=40
-    )
-    entrada1.pack(pady=10)
+# Inserindo a imagem na Janela
+visualizar = ctk.CTkLabel(janela, image=imagem, text="")
+visualizar.pack(pady=10)
 
-    # Segundo número
-    entrada2 = ctk.CTkEntry(
-        janela,
-        placeholder_text="Digite o segundo número",
-        width=250,
-        height=40
-    )
-    entrada2.pack(pady=10)
+# Criando input para o numero 1
+num1 = ctk.CTkEntry(janela, placeholder_text="Digite um número", width=300, height=40)
+num1.pack(pady=10)
 
-    # Operações
-    ctk.CTkButton(
-        janela,
-        text="Adição (+)",
-        width=250,
-        command=lambda: calcular("+")
-    ).pack(pady=8)
+# Seletor do operador
+segemented_button_var = ctk.StringVar(value="Value 1")
+segemented_button = ctk.CTkSegmentedButton(janela, values=["X", "/", "+", "-", "RAIZ"], font=("Roboto", 30, "bold"), command="", variable=segemented_button_var)
+segemented_button.pack()
 
-    ctk.CTkButton(
-        janela,
-        text="Subtração (-)",
-        width=250,
-        command=lambda: calcular("-")
-    ).pack(pady=8)
+# Criando input para o numero 2
+num2 = ctk.CTkEntry(janela, placeholder_text="Digite um número", width=300, height=40)
+num2.pack(pady=10)
 
-    ctk.CTkButton(
-        janela,
-        text="Multiplicação (*)",
-        width=250,
-        command=lambda: calcular("*")
-    ).pack(pady=8)
+# Criando o Botão de Calcular
+botao = ctk.CTkButton(janela, text="CALCULAR", font=("Roboto", 15, "bold"), width=300, height=50, hover_color="#000000", command=calcula)
+botao.pack(pady=20)
 
-    ctk.CTkButton(
-        janela,
-        text="Divisão (/)",
-        width=250,
-        command=lambda: calcular("/")
-    ).pack(pady=8)
+# Mostrando o resultado
+status_tit = ctk.CTkLabel(janela, text="")
+status = ctk.CTkLabel(janela, text="")
+status_tit.pack(pady=5)
+status.pack()
 
-    # Resultado
-    resultadoLabel = ctk.CTkLabel(
-        janela,
-        text="Resultado: 0",
-        font=("Roboto", 17, "bold")
-    )
-    resultadoLabel.pack(pady=15)
+# Aqui Acaba os elementos da janela
+
+# Compila o Objeto da Janela
+janela.mainloop()
