@@ -1,80 +1,55 @@
+# Instalar a seguinte biblioteca
+#pip install customtkinter
+#pip install pillow
 
+# Importando a biblioteca customtkinter definindo um ALIAS
 import customtkinter as ctk
-import calculadora
-import cotacaoFrete
+from PIL import Image
 
+# Definindo o temo da aparencia da janela (light, dark ou system)
+ctk.set_appearance_mode("dark")
 
-def abrirMenu():
+# Definindo a cor padrão dos elementos
+ctk.set_default_color_theme("blue")
 
-    # Configuração do tema
-    ctk.set_appearance_mode("dark")
-    ctk.set_default_color_theme("blue")
+# Criando a Janela (interface gráfica principal)
+janela = ctk.CTk()
 
-    # Janela principal
-    janela = ctk.CTk()
-    janela.geometry("480x450")
-    janela.title("COTA - FRETE")
-    janela.resizable(False, False)
+# Definindo as dimensões da janela em pixels
+janela.geometry("400x550") # 400=Largura e 550=Altura
 
-    janela.configure(fg_color="#1C1C1C")
+# Bloqueia o maximizar da janela
+janela.resizable(False, False)
 
-    # Título
-    titulo = ctk.CTkLabel(
-        janela,
-        text="COTA - FRETE",
-        font=("Roboto", 25, "bold"),
-        text_color="#00CFE8"
-    )
-    titulo.pack(pady=(35, 10))
+# Definindo um titulo para a janela
+janela.title("Menu do Sistema")
 
-    # Menu principal
-    menuPrincipal = ctk.CTkLabel(
-        janela,
-        text="Menu Principal",
-        font=("Roboto", 20, "bold"),
-        text_color="#FFFFFF"
-    )
-    menuPrincipal.pack(pady=(35, 30))
+# ---- -----Aqui fica os lementos da janela -------------->
 
-    # Botão Calculadora
-    botao = ctk.CTkButton(
-        janela,
-        text="Calculadora",
-        width=250,
-        height=42,
-        command=calculadora.abrirCalculadora,
-        corner_radius=8,
-        font=("Roboto", 17, "bold"),
-        fg_color="#245A91",
-        hover_color="#3176B8"
-    )
-    botao.pack(pady=12)
+# Carregando a Imagem
+imagem = ctk.CTkImage(dark_image=Image.open("logo.png"), size=(250, 130))
 
-    # Botão Cotação de Frete
-    botao = ctk.CTkButton(
-        janela,
-        text="Cotação de Frete",
-        width=250,
-        height=42,
-        command=cotacaoFrete.abrirCotacao,
-        corner_radius=8,
-        font=("Roboto", 17, "bold"),
-        fg_color="#245A91",
-        hover_color="#3176B8"
-    )
-    botao.pack(pady=12)
+# Inserindo a imagem na Janela
+visualizar = ctk.CTkLabel(janela, image=imagem, text="")
+visualizar.pack(pady=10)
 
-    # Botão Sair
-    botao = ctk.CTkButton(
-        janela,
-        text="Sair",
-        width=250,
-        height=42,
-        font=("Roboto", 17, "bold"),
-        fg_color="#D71920",
-        hover_color="#A81016",
-        command=janela.destroy
-    )
-    botao.pack(pady=12)
+# Inserindo titulo
+titulo = ctk.CTkLabel(janela, text="Menu", font=("Roboto", 35, "bold"))
+titulo.pack(pady=5)
 
-    janela.mainloop()
+# Criando o Botão Calculadora
+botao = ctk.CTkButton(janela, text="Calculadora", font=("Roboto", 15, "bold"), width=300, height=60, hover_color="#4876FF", command="")
+botao.pack(pady=5)
+
+# Criando o Botão Cotação de Frete
+botao = ctk.CTkButton(janela, text="Cotar Frete", font=("Roboto", 15, "bold"), width=300, height=60, fg_color="#551A8B", hover_color="#9B30FF", command="")
+botao.pack(pady=5)
+
+# Criando o Botão Sair
+botao = ctk.CTkButton(janela, text="Sair", font=("Roboto", 15, "bold"), width=300, height=60, fg_color="#CD0000", hover_color="#FF0000", command="")
+botao.pack(pady=5)
+
+# - --------- Aqui Acaba os elementos da janela ------------>
+
+# Compila o Objeto da Janela
+janela.mainloop()
