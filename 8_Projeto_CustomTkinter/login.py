@@ -66,14 +66,14 @@ def main():
         border_width=2,
         corner_radius=20,
         width=250,
-        height=140
+        height= 200
     )
     frame_logo.pack(pady=25)
     frame_logo.pack_propagate(False)
 
     imagem = ctk.CTkImage(
         dark_image=Image.open("logo.png"),
-        size=(220, 110)
+        size=(200, 200)
     )
 
     visualizar = ctk.CTkLabel(
