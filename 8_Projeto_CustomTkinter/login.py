@@ -19,7 +19,7 @@ def main():
     ctk.set_default_color_theme("blue")
 
     janela = ctk.CTk()
-    janela.geometry("430x650")
+    janela.geometry("430x700")
     janela.resizable(False, False)
     janela.title("Login | Sistema")
     janela.configure(fg_color=FUNDO)
